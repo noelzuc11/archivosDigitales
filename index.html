@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archivos Digitales</title>
+  <link rel="stylesheet" href="CSS/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- VISTA DE INICIO DE SESIÓN Y REGISTRO (ACOMODO A LA IZQUIERDA) -->
+  <section id="login-view" class="login-pantalla">
+    <div class="login-encabezado">
+      <h1>Archivos Digitales</h1>
+      <p class="alumno-nombre">Noel Zuñiga Cabrera</p>
+    </div>
+
+    <div class="login-formulario-lado">
+      <h2>Acceso a tu cuenta</h2>
+
+      <form id="login-form">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" required placeholder="correo@ejemplo.com" />
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" required placeholder="Mínimo 6 caracteres" />
+
+        <div class="acciones-form acciones-centradas">
+          <button type="submit" id="btn-login" class="btn btn-primary">Iniciar sesión</button>
+          <button type="button" id="btn-registro" class="btn btn-secundario">Registrarse</button>
+        </div>
+      </form>
+
+      <p id="auth-msg" class="mensaje"></p>
+    </div>
+  </section>
+
+  <!-- VISTA PRINCIPAL DE LA APLICACIÓN (PROTEGIDA POR SESIÓN) -->
+  <div id="app-view" class="app-layout oculto">
+    <!-- Encabezado superior (sin botón de Menú principal) -->
+    <header class="topbar">
+      <div>
+        <h1>Archivos Digitales</h1>
+        <span class="alumno-nombre">Noel Zuñiga Cabrera</span>
+      </div>
+
+      <button type="button" id="btn-logout" class="btn btn-salir">Cerrar sesión</button>
+    </header>
+
+    <div class="contenido-principal">
+      <!-- Barra lateral con las 4 carpetas obligatorias -->
+      <aside class="sidebar">
+        <h3>Carpetas</h3>
+        <ul id="lista-carpetas">
+          <li><button type="button" class="carpeta-btn activo" data-carpeta="TODAS">Todos los archivos</button></li>
+          <li><button type="button" class="carpeta-btn" data-carpeta="Documentos Privados">Documentos Privados</button></li>
+          <li><button type="button" class="carpeta-btn" data-carpeta="Cursos de Actualización">Cursos de Actualización</button></li>
+          <li><button type="button" class="carpeta-btn" data-carpeta="Documentos Académicos">Documentos Académicos</button></li>
+          <li><button type="button" class="carpeta-btn" data-carpeta="Documentos Familiares">Documentos Familiares</button></li>
+        </ul>
+      </aside>
+
+      <!-- Área de trabajo -->
+      <main class="workspace">
+        <!-- Buscador centrado en medio -->
+        <div class="barra-busqueda">
+          <input type="search" id="buscador" placeholder="Buscar por nombre, tipo o carpeta..." />
+        </div>
+
+        <!-- Formulario para subir / editar documento -->
+        <section class="panel-formulario">
+          <h2 id="form-titulo">Subir documento o foto</h2>
+          <form id="doc-form">
+            <input type="hidden" id="doc-id" />
+
+            <div class="grid-form">
+              <div>
+                <label for="titulo">Nombre / Título del archivo</label>
+                <input type="text" id="titulo" required placeholder="Ej. INE frente" />
+              </div>
+
+              <div>
+                <label for="tipo-documento">Tipo de documento</label>
+                <select id="tipo-documento" required>
+                  <option value="">Selecciona una opción</option>
+                  <option value="INE">INE</option>
+                  <option value="CURP">CURP</option>
+                  <option value="ACTA DE NACIMIENTO">ACTA DE NACIMIENTO</option>
+                  <option value="CURSOS">CURSOS</option>
+                  <option value="CV">CV</option>
+                  <option value="TÍTULOS">TÍTULOS</option>
+                  <option value="CÉDULAS PROFESIONALES">CÉDULAS PROFESIONALES</option>
+                  <option value="RECIBOS DE LUZ">RECIBOS DE LUZ</option>
+                  <option value="RECIBOS DE TELÉFONO">RECIBOS DE TELÉFONO</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="carpeta">Carpeta</label>
+                <select id="carpeta" required>
+                  <option value="Documentos Privados">Documentos Privados</option>
+                  <option value="Cursos de Actualización">Cursos de Actualización</option>
+                  <option value="Documentos Académicos">Documentos Académicos</option>
+                  <option value="Documentos Familiares">Documentos Familiares</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="archivo">Documento o foto</label>
+                <input type="file" id="archivo" accept="image/*,.pdf,.doc,.docx" />
+              </div>
+            </div>
+
+            <!-- Botones de guardar / cancelar centrados en medio -->
+            <div class="acciones-form acciones-centradas">
+              <button type="submit" id="btn-guardar" class="btn btn-primary">Guardar</button>
+              <button type="button" id="btn-cancelar-edicion" class="btn btn-secundario oculto">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <p id="app-msg" class="mensaje texto-centrado"></p>
+
+        <!-- Listado y visualización de archivos -->
+        <section class="panel-archivos">
+          <h2>Documentos guardados</h2>
+          <div id="lista-archivos" class="grid-archivos"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="JS/app.js"></script>
+</body>
+</html>
