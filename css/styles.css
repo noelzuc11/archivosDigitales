@@ -22,7 +22,7 @@ body {
 .login-pantalla {
   min-height: 100vh;
   padding: 32px 20px;
-  background-color: #65eeaa;
+  background-color: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: center;
